@@ -245,13 +245,13 @@
 
     <div class="config-panel" id="configPanel">
       <p>
-        Cole sua chave gratuita da API do Google Gemini (criada em
+        Cola a tua chave gratuita da API do Google Gemini (criada no
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>).
-        Ela fica salva apenas no seu aparelho.
+        Ela fica guardada apenas no teu dispositivo.
       </p>
       <div class="input-row">
         <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
-        <button class="btn-primary" id="saveKeyBtn" type="button">Salvar</button>
+        <button class="btn-primary" id="saveKeyBtn" type="button">Guardar</button>
       </div>
     </div>
 
@@ -260,7 +260,7 @@
         <input
           type="text"
           id="wordInput"
-          placeholder="Digite a palavra ou expressão..."
+          placeholder="Escreve a palavra ou expressão..."
           autocomplete="off"
           autocorrect="off"
           spellcheck="false"
@@ -275,7 +275,7 @@
 
     <div class="loader" id="loader">
       <div class="spinner"></div>
-      Consultando sentidos...
+      A consultar sentidos...
     </div>
 
     <article class="result-card" id="resultCard">
@@ -295,12 +295,12 @@
       </div>
 
       <div class="section-block">
-        <span class="section-label label-sinonimos">Sinônimos</span>
+        <span class="section-label label-sinonimos">Sinónimos</span>
         <div class="tags-wrap" id="resSinonimos"></div>
       </div>
 
       <div class="section-block">
-        <span class="section-label label-antonimos">Antônimos</span>
+        <span class="section-label label-antonimos">Antónimos</span>
         <div class="tags-wrap" id="resAntonimos"></div>
       </div>
 
@@ -457,7 +457,7 @@
       const apiKey = localStorage.getItem(STORAGE_KEY);
       if (!apiKey) {
         configPanel.classList.add("open");
-        showError("Insira sua chave gratuita da API do Google Gemini primeiro.");
+        showError("Insere primeiro a tua chave gratuita da API do Google Gemini.");
         return;
       }
 
@@ -469,17 +469,17 @@
       loader.classList.add("active");
       searchBtn.disabled = true;
 
-      const prompt = `Defina o termo ou expressão em português do Brasil: "${word}".
+      const prompt = `Define o termo ou expressão: "${word}".
 Regras obrigatórias:
-- Seja conciso e direto.
-- Traga apenas os 2 ou 3 sentidos mais comuns e usuais na língua geral ou literária. NÃO inclua acepções obscuras de medicina, botânica ou zoologia se não forem o uso corrente.
-- Classe gramatical em formato enxuto (ex.: "substantivo", "adjetivo", "verbo", "advérbio", "locução verbal").
+- Sê conciso e direto.
+- Apresenta apenas os 2 ou 3 sentidos mais comuns e usuais na língua geral ou literária. NÃO incluas aceções obscuras de medicina, botânica ou zoologia se não forem o uso corrente.
+- Classe gramatical em formato curto (ex.: "substantivo", "adjetivo", "verbo", "advérbio", "locução verbal").
 - Dica curta com etimologia essencial ou nuance de uso.
 
-Responda EXCLUSIVAMENTE em JSON válido com esta estrutura exata:
+Responde EXCLUSIVAMENTE em JSON válido com esta estrutura exata:
 {
   "palavra": "Palavra capitalizada corretamente",
-  "classe_gramatical": "classe enxuta",
+  "classe_gramatical": "classe curta",
   "sentidos": [
     {"titulo": "Rótulo curto do sentido", "definicao": "Definição clara e objetiva"}
   ],
@@ -487,14 +487,14 @@ Responda EXCLUSIVAMENTE em JSON válido com esta estrutura exata:
     "Frase de exemplo natural 1.",
     "Frase de exemplo natural 2."
   ],
-  "sinonimos": ["sinônimo 1", "sinônimo 2", "sinônimo 3", "sinônimo 4", "sinônimo 5"],
-  "antonimos": ["antônimo 1", "antônimo 2", "antônimo 3", "antônimo 4"],
+  "sinonimos": ["sinónimo 1", "sinónimo 2", "sinónimo 3", "sinónimo 4", "sinónimo 5"],
+  "antonimos": ["antónimo 1", "antónimo 2", "antónimo 3", "antónimo 4"],
   "dica": "Explicação etimológica ou nuance de uso em 1 a 2 frases."
 }`;
 
       try {
         const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
